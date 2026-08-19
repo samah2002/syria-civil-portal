@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply m-0 bg-[#f6f7f4] font-arabic text-slate-800 antialiased dark:bg-[#101612] dark:text-slate-100;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  ::selection {
+    @apply bg-gold-300 text-olive-950;
+  }
+}
+@layer components {
+  .container-app {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition duration-200 focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-olive-700 text-white shadow-lg shadow-olive-900/10 hover:-translate-y-0.5 hover:bg-olive-800 focus:ring-olive-200 dark:bg-gold-500 dark:text-olive-950 dark:hover:bg-gold-400 dark:focus:ring-gold-900;
+  }
+  .btn-secondary {
+    @apply btn border border-slate-200 bg-white text-olive-800 hover:border-gold-400 hover:bg-gold-50 focus:ring-gold-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-soft dark:border-white/10 dark:bg-[#19221c];
+  }
+  .field {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-gold-500 focus:ring-4 focus:ring-gold-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:focus:ring-gold-900/40;
+  }
+  .label {
+    @apply mb-2 block text-sm font-bold text-slate-700 dark:text-slate-200;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold;
+  }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+html.dark body,
+html[data-theme="dark"] body {
+  background: #101612;
+  color: #e8eee9;
+}
+html.dark main,
+html[data-theme="dark"] main {
+  background-color: #101612;
+}
+html.dark .card,
+html[data-theme="dark"] .card {
+  background-color: #19221c;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #eef3ef;
+}
+html.dark input,
+html.dark textarea,
+html.dark select,
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color-scheme: dark;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f4f7f4;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #849188;
+}
+
+:focus-visible {
+  outline: 3px solid #cc9744;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* حماية محتوى النسخة التجريبية من النسخ واللصق */
+html.clipboard-locked body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+html.clipboard-locked input,
+html.clipboard-locked textarea,
+html.clipboard-locked select {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+html.dark select,
+html[data-theme="dark"] select {
+  background-color: #19221c !important;
+  color: #f4f7f4 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color-scheme: dark;
+}
+html.dark select option,
+html.dark select optgroup,
+html[data-theme="dark"] select option,
+html[data-theme="dark"] select optgroup {
+  background: #19221c !important;
+  color: #f4f7f4 !important;
+}
+html.dark select option:checked,
+html[data-theme="dark"] select option:checked {
+  background: #4b6347 !important;
+  color: #fff !important;
+}
+html.dark select:disabled,
+html[data-theme="dark"] select:disabled {
+  background: #202822 !important;
+  color: #929d95 !important;
+}

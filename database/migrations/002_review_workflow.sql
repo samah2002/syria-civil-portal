@@ -1,0 +1,2 @@
+ALTER TABLE applications
+ADD COLUMN IF NOT EXISTS review_data JSONB NOT NULL DEFAULT '{}';
